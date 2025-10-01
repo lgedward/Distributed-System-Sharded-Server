@@ -1,0 +1,12 @@
+FROM python:3.9-slim
+
+WORKDIR /app
+COPY . /app
+
+RUN pip install flask python-dotenv requests apscheduler
+
+EXPOSE 8081
+ENV NODE_IDENTIFIER=0
+ENV PYTHONHASHSEED=0
+
+CMD ["python", "app.py"]
